@@ -1,4 +1,4 @@
-# Virtual environments & caches
+# Virtual environments and Python caches
 .venv/
 venv/
 env/
@@ -8,8 +8,11 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
-# Packaging / build artifacts
+# Python packaging and builds
 build/
 dist/
 *.egg-info/
@@ -17,11 +20,38 @@ dist/
 *.pak
 NodeEngine_Distribution/
 
-# IDE / OS
+# Original Windows binaries and local release packages
+/App/
+/Zip/
+/Release/
+
+# Recovery tools, runtime and generated files
+/Recovery/runtime/
+/Recovery/runtime.zip
+/Recovery/tools/
+/Recovery/formatter/
+/Recovery/unpacked/
+/Recovery/disassembly/
+/Recovery/Drafts/
+/Recovery/RebuiltBaseline/
+/Recovery/coverage.tsv
+/Recovery/verification.tsv
+
+# Installer compiler, staging and temporary test installations
+/Packaging/nsis/
+/Packaging/nsis.7z
+/Packaging/stage/
+/Packaging/superseded-draft/
+/Packaging/remove-files.nsh
+/Packaging/Node Engine QA */
+/Packaging/Trial/
+
+# IDE and operating system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+Desktop.ini
 
 # Separate experimental subfolder
 REA/
