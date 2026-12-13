@@ -63,10 +63,6 @@ Merge2 provides 30 operations, including custom per-channel expressions through 
 
 This is a reconstructed release. Some baseline operations use bundled recovered bytecode. Nuke `.nk` interchange and third-party plug-ins have limited compatibility; validate important projects and renders before production use. Media paths refer to the original files.
 
-## Source
-
-The repository includes the Python application in `src/` and the recovered compatibility bytecode used by baseline operations in `Recovery/unpacked/modules/node_engine/`. The release packages additionally bundle Python 3.12, Qt and image libraries, the Roto Engine model, and DirectML runtime files. The source snapshot is provided for review and development; it does not replace the portable release bundle.
-
 ## License
 
 MIT. See [LICENSE](LICENSE). Roto Engine includes the U²-Netp model from rembg; see the bundled model license and upstream acknowledgements.
