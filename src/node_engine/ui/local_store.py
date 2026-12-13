@@ -16,7 +16,7 @@ from ..core.graph import NodeGraph
 ROOT = Path(
     os.getenv(
         "NODE_ENGINE_DATA",
-        Path(os.getenv("LOCALAPPDATA", Path.home())) / "NodeEngine" / "1.0.2",
+        Path(os.getenv("LOCALAPPDATA", Path.home())) / "NodeEngine" / "1.0.3",
     )
 )
 CACHE = ROOT / "preview-v1"
