@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 from collections import OrderedDict
+import hashlib
 import json
+import os
+from pathlib import Path
+import struct
+import tempfile
 import time
 from typing import Any
 from typing import Callable
@@ -11,6 +16,8 @@ from typing import List
 from typing import Optional
 from typing import Set
 from typing import Tuple
+import zlib
+from node_engine import __version__
 from .image_buffer import ImageBuffer
 from .image_buffer import ImageFormat
 from .image_buffer import STANDARD_FORMATS
@@ -18,6 +25,12 @@ from .nk_parser import export_nk_script
 from .nk_parser import parse_nk_script
 from .node import EvalContext
 from .node import Node
+
+NE_MAGIC = b"NODEENGINE_NE\x00"
+NE_VERSION = 1
+NE_HEADER = struct.Struct(">IQ32s")
+NE_MAX_UNCOMPRESSED = 512 * 1024 * 1024
+NE_MAX_COMPRESSED = NE_MAX_UNCOMPRESSED + 1024 * 1024
 
 
 class NodeGraph:
@@ -440,6 +453,110 @@ class NodeGraph:
         with open(filepath, "r", encoding="utf-8") as f:
             data = json.load(f)
         self.load_dict(data)
+
+    def save_ne(self, filepath: str) -> None:
+        """Write a versioned, checksummed native Node Engine project file."""
+        envelope = {
+            "format": "Node Engine",
+            "format_version": NE_VERSION,
+            "application_version": __version__,
+            "project": self.to_dict(),
+        }
+        raw = json.dumps(
+            envelope, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        if len(raw) > NE_MAX_UNCOMPRESSED:
+            raise ValueError("Project is larger than the .ne format limit.")
+        header = NE_MAGIC + NE_HEADER.pack(
+            NE_VERSION, len(raw), hashlib.sha256(raw).digest()
+        )
+        compressed = zlib.compress(raw, level=6)
+        destination = Path(filepath)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="wb",
+                dir=destination.parent,
+                prefix=destination.name + ".",
+                suffix=".tmp",
+                delete=False,
+            ) as stream:
+                temporary = Path(stream.name)
+                stream.write(header)
+                stream.write(compressed)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary, destination)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
+
+    def load_ne(self, filepath: str) -> None:
+        """Read and validate a native .ne project before changing the graph."""
+        path = Path(filepath)
+        if path.stat().st_size > NE_MAX_COMPRESSED + len(NE_MAGIC) + NE_HEADER.size:
+            raise ValueError(".ne file is larger than the supported size limit.")
+        with path.open("rb") as stream:
+            if stream.read(len(NE_MAGIC)) != NE_MAGIC:
+                raise ValueError("This is not a Node Engine .ne project.")
+            packed_header = stream.read(NE_HEADER.size)
+            if len(packed_header) != NE_HEADER.size:
+                raise ValueError("The .ne project header is incomplete.")
+            version, raw_size, checksum = NE_HEADER.unpack(packed_header)
+            if version != NE_VERSION:
+                raise ValueError(f"Unsupported .ne format version: {version}.")
+            if raw_size > NE_MAX_UNCOMPRESSED:
+                raise ValueError(".ne project exceeds the supported size limit.")
+            compressed = stream.read(NE_MAX_COMPRESSED + 1)
+            if len(compressed) > NE_MAX_COMPRESSED:
+                raise ValueError(
+                    "Compressed .ne data exceeds the supported size limit."
+                )
+
+        decoder = zlib.decompressobj()
+        raw = decoder.decompress(compressed, NE_MAX_UNCOMPRESSED + 1)
+        if len(raw) > NE_MAX_UNCOMPRESSED or decoder.unconsumed_tail:
+            raise ValueError(".ne project expands beyond the supported size limit.")
+        raw += decoder.flush()
+        if len(raw) > NE_MAX_UNCOMPRESSED:
+            raise ValueError(".ne project expands beyond the supported size limit.")
+        if not decoder.eof or decoder.unused_data:
+            raise ValueError(
+                "The .ne project data is incomplete or has trailing bytes."
+            )
+        if len(raw) != raw_size or hashlib.sha256(raw).digest() != checksum:
+            raise ValueError(".ne project checksum or size verification failed.")
+        envelope = json.loads(raw)
+        if not isinstance(envelope, dict) or (
+            envelope.get("format") != "Node Engine"
+            or envelope.get("format_version") != NE_VERSION
+            or not isinstance(envelope.get("project"), dict)
+        ):
+            raise ValueError("The .ne project manifest is invalid.")
+        self.load_dict(envelope["project"])
+
+    def save_project(self, filepath: str) -> None:
+        extension = Path(filepath).suffix.lower()
+        if extension == ".ne":
+            self.save_ne(filepath)
+        elif extension == ".nk":
+            self.save_nk(filepath)
+        elif extension in (".json", ".nrea"):
+            self.save_json(filepath)
+        else:
+            raise ValueError(f"Unsupported project extension: {extension or '(none)'}")
+
+    def load_project(self, filepath: str) -> None:
+        extension = Path(filepath).suffix.lower()
+        if extension == ".ne":
+            self.load_ne(filepath)
+        elif extension == ".nk":
+            self.load_nk(filepath)
+        elif extension in (".json", ".nrea"):
+            self.load_json(filepath)
+        else:
+            raise ValueError(f"Unsupported project extension: {extension or '(none)'}")
 
     def save_nk(self, filepath: str) -> None:
         script = export_nk_script(self)

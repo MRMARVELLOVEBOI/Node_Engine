@@ -1,4 +1,4 @@
-"""Stateful compositing nodes for the 1.0.2 branch."""
+"""Stateful compositing nodes for the 1.0.3 branch."""
 
 import copy, hashlib, json
 import numpy as np

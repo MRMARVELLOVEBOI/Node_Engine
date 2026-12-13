@@ -40,7 +40,7 @@ def _make_splash_pixmap() -> QPixmap:
     p.setPen(QColor("#5EB4FF"))
     f2 = QFont("Segoe UI", 12)
     p.setFont(f2)
-    p.drawText(144, 140, "Unreal-Styled Desktop Node Compositor  •  v1.0.2")
+    p.drawText(144, 140, "Unreal-Styled Desktop Node Compositor  •  v1.0.3 Stable")
     p.setPen(QColor("#828A96"))
     f3 = QFont("Segoe UI", 10)
     p.setFont(f3)
@@ -54,7 +54,7 @@ def main() -> int:
         from installer.setup_ui import run_uninstaller
 
         return run_uninstaller(sys.argv[1:None])
-    set_windows_app_id("MRMARVLLOVEBOI.NodeEngine.App.1.0.2")
+    set_windows_app_id("MRMARVLLOVEBOI.NodeEngine.App.1.0")
     app = QApplication(sys.argv)
     app.setApplicationName("Node Engine")
     app.setWindowIcon(get_app_icon())
@@ -69,7 +69,7 @@ def main() -> int:
     from node_engine.ui.studio import install
 
     install(win)
-    win.setWindowTitle("Node Engine 1.0.2")
+    win.setWindowTitle("Node Engine 1.0.3 Stable")
     win.show()
     if splash is not None:
         splash.finish(win)

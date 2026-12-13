@@ -27,6 +27,7 @@ from PySide6.QtWidgets import QSpinBox
 from PySide6.QtWidgets import QTabWidget
 from PySide6.QtWidgets import QToolBar
 from PySide6.QtWidgets import QToolButton
+from node_engine import __version__
 from node_engine.core.graph import NodeGraph
 from node_engine.core.image_buffer import STANDARD_FORMATS
 from node_engine.core.media_io import encode_video_from_frames
@@ -411,9 +412,26 @@ class NukeMainWindow(QMainWindow):
         self.timeline.sync_from_graph()
         self.refresh_all()
 
-    @_original(445)
     def open_script(self) -> None:
-        raise NotImplementedError
+        path, _ = QFileDialog.getOpenFileName(
+            self,
+            "Open Node Engine Project",
+            self.current_file or "",
+            "Node Engine Projects (*.ne);;Legacy JSON Projects (*.json *.nrea);;Nuke Scripts (*.nk);;All Files (*.*)",
+        )
+        if not path:
+            return
+        try:
+            self.timeline.stop_playback()
+            self.graph.load_project(path)
+            self.current_file = path
+            self.setWindowTitle(f"Node Engine {__version__} — {os.path.basename(path)}")
+            self.properties.clear_all()
+            self.timeline.sync_from_graph()
+            self.refresh_all()
+            self.dag_view.frame_all()
+        except Exception as exc:
+            QMessageBox.critical(self, "Open Failed", f"Could not load project:\n{exc}")
 
     def save_script(self) -> None:
         if not self.current_file:
@@ -421,13 +439,39 @@ class NukeMainWindow(QMainWindow):
             return None
         self._write_script(self.current_file)
 
-    @_original(473)
     def save_script_as(self) -> None:
-        raise NotImplementedError
+        filters = (
+            "Node Engine Project (*.ne);;"
+            "Legacy JSON Project (*.json);;"
+            "Nuke Script (*.nk)"
+        )
+        default_filter = "Node Engine Project (*.ne)"
+        suggestion = self.current_file or "Untitled.ne"
+        path, selected_filter = QFileDialog.getSaveFileName(
+            self, "Save Node Engine Project", suggestion, filters, default_filter
+        )
+        if not path:
+            return
+        if not os.path.splitext(path)[1]:
+            selected_filter = selected_filter or default_filter
+            extension = (
+                ".nk"
+                if selected_filter.startswith("Nuke")
+                else ".json"
+                if selected_filter.startswith("Legacy")
+                else ".ne"
+            )
+            path += extension
+        self._write_script(path)
 
-    @_original(483)
     def _write_script(self, path: str) -> None:
-        raise NotImplementedError
+        try:
+            self.graph.save_project(path)
+            self.current_file = path
+            self.setWindowTitle(f"Node Engine {__version__} — {os.path.basename(path)}")
+            self.statusBar().showMessage(f"Saved: {path}", 4000)
+        except Exception as exc:
+            QMessageBox.critical(self, "Save Failed", f"Could not save project:\n{exc}")
 
     def import_media(self) -> None:
         path, _ = QFileDialog.getOpenFileName(

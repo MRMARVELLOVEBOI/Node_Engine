@@ -1,4 +1,4 @@
-# Node Engine V1.0.2 — Stable Windows Release
+# Node Engine V1.0.3 — Stable Windows Release
 
 **Desktop VFX compositor** · Windows 10/11 x64 · MIT · By **MR MARVL LOVE BOI**
 
@@ -6,14 +6,15 @@ Node Engine is a native PySide6 node compositor with a 32-bit float linear RGBA 
 
 ## Install
 
-1. Download `NodeEngine_Setup_V1.0.2.exe` to install for your Windows account, or download and extract `NodeEngine_Portable_V1.0.2_win64.zip`.
+1. Download `NodeEngine_Setup_V1.0.3.exe` to install for your Windows account, or download and extract `NodeEngine_Portable_V1.0.3_win64.zip`.
 2. For the portable edition, keep the `_engine` folder beside `NodeEngine.exe`.
 3. Launch Node Engine from the Start menu or open `NodeEngine.exe`.
 
 Windows 10/11 x64 is required. The installer and portable edition bundle Python 3.12 and application dependencies. The installer can create an optional desktop shortcut. Builds are unsigned; compare SHA-256 values with `SHA256SUMS.txt` on the GitHub release.
 
-## V1.0.2 highlights
+## V1.0.3 highlights
 
+- **Native `.ne` project files:** compressed, versioned project envelope with SHA-256 integrity verification and atomic saves. Open and Save default to `.ne`; legacy `.json` and `.nrea` projects remain readable and writable.
 - **134 nodes across 12 categories**, including RotoPaint, Roto Engine, CameraTracker, Tracker, ColorWheels and RGBCurves.
 - **Graph workflow tools:** left-to-right Auto Layout (`Ctrl+Alt+L`), workflow-aware backdrop names, dragging a backdrop moves its contained nodes, and right-click a wire to insert a Dot reroute.
 - **Roto layers:** add, rename, delete and toggle vector Roto layers; visibility affects both the Viewer overlay and output.
@@ -60,7 +61,7 @@ Merge2 provides 30 operations, including custom per-channel expressions through 
 
 ## Known limits
 
-This is a reconstructed release. Some baseline operations use bundled recovered bytecode. Nuke `.nk` interchange and third-party plug-ins have limited compatibility; validate important projects and renders before production use. Media paths refer to the original files. Save projects as Node Engine JSON to preserve all application settings.
+This is a reconstructed release. Some baseline operations use bundled recovered bytecode. Nuke `.nk` interchange and third-party plug-ins have limited compatibility; validate important projects and renders before production use. Media paths refer to the original files.
 
 ## Source
 
