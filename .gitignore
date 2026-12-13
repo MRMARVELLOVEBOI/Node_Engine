@@ -55,3 +55,8 @@ Desktop.ini
 
 # Separate experimental subfolder
 REA/
+# The source rebuild needs the baseline fallback bytecode for the recovered modules.
+!/Recovery/unpacked/
+!/Recovery/unpacked/modules/
+!/Recovery/unpacked/modules/node_engine/
+!/Recovery/unpacked/modules/node_engine/*.pyc
