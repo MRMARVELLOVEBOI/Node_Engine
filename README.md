@@ -1,4 +1,4 @@
-# Node Engine V1.0.3 — Stable Windows Release
+# Node Engine V1.0.2 — Stable Windows Release
 
 **Desktop VFX compositor** · Windows 10/11 x64 · MIT · By **MR MARVL LOVE BOI**
 
@@ -6,13 +6,13 @@ Node Engine is a native PySide6 node compositor with a 32-bit float linear RGBA 
 
 ## Install
 
-1. Download `NodeEngine_Setup_V1.0.3.exe` to install for your Windows account, or download and extract `NodeEngine_Portable_V1.0.3_win64.zip`.
+1. Download `NodeEngine_Setup_V1.0.2.exe` to install for your Windows account, or download and extract `NodeEngine_Portable_V1.0.2_win64.zip`.
 2. For the portable edition, keep the `_engine` folder beside `NodeEngine.exe`.
 3. Launch Node Engine from the Start menu or open `NodeEngine.exe`.
 
 Windows 10/11 x64 is required. The installer and portable edition bundle Python 3.12 and application dependencies. The installer can create an optional desktop shortcut. Builds are unsigned; compare SHA-256 values with `SHA256SUMS.txt` on the GitHub release.
 
-## V1.0.3 highlights
+## V1.0.2 highlights
 
 - **Native `.ne` project files:** compressed, versioned project envelope with SHA-256 integrity verification and atomic saves. Open and Save default to `.ne`; legacy `.json` and `.nrea` projects remain readable and writable.
 - **134 nodes across 12 categories**, including RotoPaint, Roto Engine, CameraTracker, Tracker, ColorWheels and RGBCurves.
