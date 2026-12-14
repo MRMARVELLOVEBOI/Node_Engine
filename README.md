@@ -4,7 +4,7 @@
 
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, and preview in 2D or 3D.
 
-[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](RELEASE_NOTES.md) · [Node Catalog](#node-catalog-139-nodes--12-categories) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
+[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.3-Beta) · [Node Catalog](#node-catalog-139-nodes--12-categories) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
 
 > [!WARNING]
 > **Latest pre-release (`V1.0.3-Beta`):** Beta build for testing and feedback. For the previous stable Windows build (`V1.0.2`), check [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases).
