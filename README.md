@@ -28,16 +28,15 @@ Get-FileHash .\NodeEngine_Portable_V1.0.3_win64.zip -Algorithm SHA256
 
 | Package | How to run |
 | --- | --- |
-| `NodeEngine_Portable_V1.0.3_linux_x86_64.tar.gz` | Open-source MIT standalone bundle — extract and run `./NodeEngine` inside `NodeEngine_V1.0.3_linux_x86_64`. |
-| `NodeEngine_Closed_V1.0.3_linux_x86_64.tar.gz` | Packed standalone bundle (`ne_loader.so` + `ne_core.pak`) — extract and run `./NodeEngine` inside `NodeEngine_V1.0.3_Closed_linux_x86_64`. |
+| `NodeEngine_Closed_V1.0.3_linux_x86_64.tar.gz` | Standalone Linux x86_64 bundle — extract the archive and run `./NodeEngine` inside `NodeEngine_V1.0.3_Closed_linux_x86_64`. |
 
 Install system graphics/media libraries if missing and verify checksums against `SHA256SUMS.txt`:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 ffmpeg
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf NodeEngine_Portable_V1.0.3_linux_x86_64.tar.gz
-cd NodeEngine_V1.0.3_linux_x86_64
+tar -xzf NodeEngine_Closed_V1.0.3_linux_x86_64.tar.gz
+cd NodeEngine_V1.0.3_Closed_linux_x86_64
 ./NodeEngine
 ```
 
