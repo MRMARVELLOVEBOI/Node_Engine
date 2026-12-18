@@ -2,6 +2,8 @@
 
 **V1.0.3** · 140 nodes · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI**
 
+**Portfolio:** [IYAPPAN](https://mrmarvelloveboi.github.io/IYAPPAN/)
+
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, and preview in 2D or 3D.
 
 [GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.3) · [Architecture & Roadmap](#architecture--version-roadmap) · [Node Catalog](#node-catalog-140-nodes--12-categories) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
