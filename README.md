@@ -56,12 +56,12 @@ Visual overview of the **Node Engine** architecture (including upcoming `V1.0.4-
 
 ### System Architecture Mind Map
 
-<img width="9718" height="7795" alt="image" src="https://github.com/user-attachments/assets/fd05a228-27cb-4b28-8ce9-24fb46a95c5b" />.
+<img width="9718" height="7795" alt="image" src="https://github.com/user-attachments/assets/fd05a228-27cb-4b28-8ce9-24fb46a95c5b" />
 
 
 ### Version-by-Version Roadmap & Evolution
 
-<img width="7066" height="5410" alt="image" src="https://github.com/user-attachments/assets/d1b85e73-ad4f-4609-a46a-346bc2936dec" />.
+<img width="7066" height="5410" alt="image" src="https://github.com/user-attachments/assets/d1b85e73-ad4f-4609-a46a-346bc2936dec" />
 
 
 ## Node Catalog (140 Nodes · 12 Categories)
