@@ -4,7 +4,7 @@
 
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, and preview in 2D or 3D.
 
-[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.3) · [Node Catalog](#node-catalog-140-nodes--12-categories) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
+[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.3) · [Architecture & Roadmap](#architecture--version-roadmap) · [Node Catalog](#node-catalog-140-nodes--12-categories) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
 
 ## Install
 
@@ -49,6 +49,20 @@ cd NodeEngine_V1.0.3_Closed_linux_x86_64
 - **Batch Render ETA & Cancel:** `Render` progress dialogs show per-frame ETA estimates, `[batch/total]` headers, and clean multi-Write cancellation in **Render → Render All Write Nodes...**.
 - **Upgraded Node Graph, Viewer, Properties & Timeline:** Minimap Radar, **Find Node (`Ctrl+F`)**, **Swap A/B (`Shift+X`)**, **Quick Rename (`F2`)**, **Branch Selection**, **Wire Razor Cut (`Alt+Right-Drag`)**, **Snap to Grid (`24px`)**, error badges (`!`), timing badges (`ms`), Framing Guides, HUD telemetry, **Viewer Snapshot (`Ctrl+Shift+P`)**, Properties filter/reset/Expression Presets, and Timeline Loop/Ping-Pong/Once modes + keyframe jumps (`◄◆` / `◆►`).
 - **Roto, AI Matte, Playback & `.ne` Projects:** Multi-layer vector Roto with auto-keying and key retiming, local U²-Netp `RotoEngine` (DirectML on Windows + OpenCV CPU fallback), predictive RAM/disk preview caching with NVDEC decode support, and compressed, SHA-256-verified `.ne` project saves (with `.nk`/`.json`/`.nrea` compatibility).
+
+## Architecture & Version Roadmap
+
+Visual overview of the **Node Engine** architecture (including upcoming `V1.0.4-Alpha` workspace & 180-node pipeline) and version-by-version evolution from `V1.0.0-Alpha` to `V1.0.4-Alpha`:
+
+### System Architecture Mind Map
+
+<img width="9718" height="7795" alt="image" src="https://github.com/user-attachments/assets/fd05a228-27cb-4b28-8ce9-24fb46a95c5b" />.
+
+
+### Version-by-Version Roadmap & Evolution
+
+<img width="7066" height="5410" alt="image" src="https://github.com/user-attachments/assets/d1b85e73-ad4f-4609-a46a-346bc2936dec" />.
+
 
 ## Node Catalog (140 Nodes · 12 Categories)
 
