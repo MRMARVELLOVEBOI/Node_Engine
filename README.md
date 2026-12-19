@@ -9,6 +9,22 @@ Node Engine is a native PySide6/Qt6 desktop compositor for building visual effec
 > [!WARNING]
 > **Pre-release (`V1.0.4-Alpha`):** Feature preview release for testing and feedback. Back up important projects and validate renders before production use. For stable production testing, see `V1.0.3` in [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases).
 
+## Node Engine Hub (Launcher)
+
+The Windows workspace includes **Node Engine Hub**, a desktop launcher for finding, installing, and opening Node Engine releases. To start it from a source checkout, run `Node Engine Launcher.cmd` from the project folder. The launcher opens with the latest preferred version and can also be opened directly with `Recovery/runtime/pythonw.exe` and `Launcher/launch_launcher.py`.
+
+On Linux, build a launcher bundle from the project root with `bash Launcher/build_linux.sh`. This creates `Release/Launcher/NodeEngineHub-linux-x86_64.tar.gz`; extract it and run `NodeEngineHub`. Linux requires Python 3 and PySide6 (`python3 -m pip install --user PySide6`). Set `PYTHON` to select another Python interpreter.
+
+### Launcher features
+
+- **Home:** See the preferred release, installed-version count, and recently available releases. Launch the preferred version or install it if it is not installed.
+- **Versions:** Browse local and GitHub releases, filter by stable or prerelease channels, refresh the release list, and install or launch individual versions. Portable ZIP packages are downloaded, extracted, and registered in the install directory.
+- **Projects:** Find `.ne`, `.json`, and `.nk` project files in the workspace, add another project folder, open its containing folder, or open a project with an installed engine version.
+- **Downloads:** Track active installs and their progress, and cancel an install in progress.
+- **Settings:** Choose the engine install directory and GitHub `owner/repo`, control prerelease visibility, and enable or disable automatic release checks at startup.
+
+Launcher settings, installed-version records, and custom project paths are stored in `%LOCALAPPDATA%\NodeEngine\Launcher\launcher_state.json` by default. Set `NODE_ENGINE_LAUNCHER_DATA` to use a different settings folder. If GitHub is unavailable, the launcher can still use releases found locally in the workspace.
+
 ## Install
 
 Open [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) and download the package for your OS:
@@ -164,3 +180,4 @@ This is an Alpha feature preview release (`V1.0.4-Alpha`). Full Nuke `.nk` scrip
 ## License
 
 Released under the [MIT License](LICENSE). Bundled third-party open-source libraries and the U²-Netp model (`U2NET-LICENSE.txt`) retain their respective licenses.
+
