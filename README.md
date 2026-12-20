@@ -1,29 +1,42 @@
 # Node Engine — Desktop VFX Node Compositor
 
-**V1.0.4-Beta** · 278 nodes · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
+**V1.0.4** · 278 nodes · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
 
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, build particle and Fusion-style (`FS`) graphs, and preview in 2D or 3D.
 
-[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [Release Notes](RELEASE_NOTES.md) · [Node Catalog](#node-catalog-278-nodes--13-categories-12-nk--fusion-fs) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
+[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [V1.0.4 Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.4) · [Editions & Keys](#editions--license-keys) · [Node Catalog](#node-catalog-278-nodes--13-categories-12-nk--fusion-fs) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
 
-> [!WARNING]
-> **Pre-release (`V1.0.4-Beta`):** Beta release for testing and feedback. Back up important projects and validate renders before production use. For stable production testing, see `V1.0.3` in [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases).
+> [!IMPORTANT]
+> **Need a Pro or Studio License Key?** Every download starts in **`Base Node Engine`** by default. To upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)**, DM on Discord: **`loveboiiyppan`**
 
-## Node Engine Hub (Launcher)
+## Editions & License Keys
 
-The Windows workspace includes **Node Engine Hub**, a desktop launcher for finding, installing, and opening Node Engine releases. To start it from a source checkout, run `Node Engine Launcher.cmd` from the project folder. The launcher opens with the latest preferred version and can also be opened directly with `Recovery/runtime/pythonw.exe` and `Launcher/launch_launcher.py`.
+All Node Engine releases (**`V1.0.1`–`V1.0.4`**) ship with a key-gated 3-tier edition system:
 
-On Linux, build a launcher bundle from the project root with `bash Launcher/build_linux.sh`. This creates `Release/Launcher/NodeEngineHub-linux-x86_64.tar.gz`; extract it and run `NodeEngineHub`. Linux requires Python 3 and PySide6 (`python3 -m pip install --user PySide6`). Set `PYTHON` to select another Python interpreter.
+| Version | `Base Node Engine` (Default) | `Node Engine` (Pro Key) | `Node Engine Studio` (Studio Key) |
+| --- | --- | --- | --- |
+| **`V1.0.4`** | `129` nodes | `264` nodes | `278` nodes (all) |
+| **`V1.0.3`** *(Windows)* | `106` nodes | `139` nodes | `140` nodes (all) |
+| **`V1.0.2`** | `105` nodes | `133` nodes | `134` nodes (all) |
+| **`V1.0.1`** | `101` nodes | `127` nodes | `127` nodes (all) |
+
+- **How to get a key:** DM **`loveboiiyppan`** on Discord for a **Pro** or **Studio** license key.
+- **How to activate:** Enter your key during the Windows Setup wizard, inside the app via **Help → Edition / License → Activate License Key…**, or inside **Node Engine Hub Launcher `V1.0.2`**.
+- **Security & Locked Nodes:** Keys are verified locally via salted SHA-256 hashes (no plaintext keys bundled). Locked nodes show `🔒 [Pro]` / `🔒 [Studio]` badges in menus/pickers, open the activation dialog when clicked, and pass through with a translucent `LOCKED` watermark when loading existing `.ne` projects on a lower tier. Tampered edition settings clamp back to the highest unlocked tier, and you can return to Base anytime via **Deactivate License**.
+
+## Node Engine Hub (Launcher `V1.0.2`)
+
+**Node Engine Hub** (`LauncherV1.0.2`) is the desktop launcher for finding, installing, activating, and opening Node Engine releases from GitHub. Download it from the [`LauncherV1.0.2` release](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/LauncherV1.0.2).
 
 ### Launcher features
 
-- **Home:** See the preferred release, installed-version count, and recently available releases. Launch the preferred version or install it if it is not installed.
-- **Versions:** Browse local and GitHub releases, filter by stable or prerelease channels, refresh the release list, and install or launch individual versions. Portable ZIP packages are downloaded, extracted, and registered in the install directory.
-- **Projects:** Find `.ne`, `.json`, and `.nk` project files in the workspace, add another project folder, open its containing folder, or open a project with an installed engine version.
-- **Downloads:** Track active installs and their progress, and cancel an install in progress.
-- **Settings:** Choose the engine install directory and GitHub `owner/repo`, control prerelease visibility, and enable or disable automatic release checks at startup.
+- **Key-Gated Edition Selector:** Defaults to **`Base Node Engine`**. Activate a **Pro** or **Studio** license key (DM **`loveboiiyppan`** on Discord) right from the **TopBar**, **Home** card, or **Settings** page — synced automatically to OS settings (`HKCU\Software\NodeEngine\Editions` on Windows / `QSettings` on Linux). Includes **Deactivate License** to return to Base.
+- **Home:** See the preferred release, active edition, installed-version count, and recently available releases. Launch or install directly.
+- **Versions:** Browse local and GitHub releases, filter by stable or prerelease channels, refresh the release list, and install or launch individual versions.
+- **Projects:** Find `.ne`, `.json`, and `.nk` project files, add project folders, open containing folders, or open projects with an installed engine version.
+- **Downloads & Settings:** Track/cancel active installs, choose the engine install directory and GitHub `owner/repo`, control prerelease visibility, and toggle startup update checks.
 
-Launcher settings, installed-version records, and custom project paths are stored in `%LOCALAPPDATA%\NodeEngine\Launcher\launcher_state.json` by default. Set `NODE_ENGINE_LAUNCHER_DATA` to use a different settings folder. If GitHub is unavailable, the launcher can still use releases found locally in the workspace.
+Launcher settings are stored in `%LOCALAPPDATA%\NodeEngine\Launcher\launcher_state.json` by default (`NODE_ENGINE_LAUNCHER_DATA` overrides it).
 
 ## Install
 
@@ -33,42 +46,56 @@ Open [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) and dow
 
 | Package | How to run |
 | --- | --- |
-| `NodeEngine_Setup_V1.0.4-Beta.exe` | Run the per-user installer for Start Menu shortcuts, optional Desktop shortcut, and `Uninstall_NodeEngine.exe`. |
-| `NodeEngine_Portable_V1.0.4-Beta_win64.zip` | Extract the full ZIP and open `NodeEngine.exe`. Keep `_engine` beside it. |
+| `NodeEngine_Setup_V1.0.4.exe` | Run the per-user installer for Start Menu shortcuts, optional Desktop shortcut, optional License Key entry, and `Uninstall_NodeEngine.exe`. |
+| `NodeEngine_Portable_V1.0.4_win64.zip` | Extract the full ZIP and open `NodeEngine.exe`. Keep `_engine` beside it. |
+| `NodeEngine_Launcher_Setup_V1.0.2.exe` | Optional desktop hub installer for managing versions and edition license keys. |
+| `NodeEngine_Launcher_Portable_V1.0.2_win64.zip` | Portable launcher ZIP — extract and run `NodeEngineLauncher.exe`. Keep `_hub` beside it. |
 
 Windows binaries are unsigned. Verify downloads with PowerShell against `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\NodeEngine_Setup_V1.0.4-Beta.exe -Algorithm SHA256
-Get-FileHash .\NodeEngine_Portable_V1.0.4-Beta_win64.zip -Algorithm SHA256
+Get-FileHash .\NodeEngine_Setup_V1.0.4.exe -Algorithm SHA256
+Get-FileHash .\NodeEngine_Portable_V1.0.4_win64.zip -Algorithm SHA256
 ```
 
 ### Linux (x86_64 · Ubuntu 24.04 LTS)
 
 | Package | How to run |
 | --- | --- |
-| `NodeEngine_V1.0.4-Beta_linux_x86_64.tar.gz` | Standalone Linux x86_64 bundle — extract the archive and run `./NodeEngine` inside `NodeEngine_V1.0.4-Beta_linux_x86_64`. |
+| `NodeEngine_V1.0.4_linux_x86_64.tar.gz` | Standalone Linux x86_64 bundle — extract the archive and run `./NodeEngine` inside `NodeEngine_V1.0.4_linux_x86_64`. |
+| `NodeEngineHub-linux-x86_64.tar.gz` | Optional Linux launcher bundle (requires Python 3 and `PySide6`). |
 
 Install system graphics/media libraries if missing and verify checksums against `SHA256SUMS.txt`:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libxkbcommon-x11-0 libxcb-cursor0 ffmpeg
 sha256sum -c SHA256SUMS.txt --ignore-missing
-tar -xzf NodeEngine_V1.0.4-Beta_linux_x86_64.tar.gz
-cd NodeEngine_V1.0.4-Beta_linux_x86_64
+tar -xzf NodeEngine_V1.0.4_linux_x86_64.tar.gz
+cd NodeEngine_V1.0.4_linux_x86_64
 ./NodeEngine
 ```
 
 ## SHA-256 Checksums
 
+### Node Engine `V1.0.4`
+
 ```text
-DBA6C52294C7BA274995EA57AB4894DC4B52C4ED6009325143C221E5B9E6F4ED  NodeEngine_Setup_V1.0.4-Beta.exe
-D2D82F5AC6DAD0EF6DBD7FAB0C6D9EDA50F5DB40BD8EB3FE1A69041C3F49FAD7  NodeEngine_Portable_V1.0.4-Beta_win64.zip
-2212D545684CCEFFE106B057993BA9F18D045AF61704847D4B314AF5F68A39B1  NodeEngine_V1.0.4-Beta_linux_x86_64.tar.gz
+83B724B1B7E9BB31B2F1836E71D1DE156E122F2D6EBC6314A1A0012845D315E2  NodeEngine_Setup_V1.0.4.exe
+8C823D1C8B8D8100BB138B63225A4104989694EEE66B2CD54AFCD0A62F0308CB  NodeEngine_Portable_V1.0.4_win64.zip
+3C9E93545184C0FAE56BC96C1955EA4DBC6C8C036832D748420A8318C27B3CC4  NodeEngine_V1.0.4_linux_x86_64.tar.gz
 ```
 
-## What's New in V1.0.4-Beta
+### Node Engine Hub Launcher `V1.0.2`
 
+```text
+987698DB75CAD2AE2D3D301B1DA729D810455E3CC937A727BF5358B6404FEC22  NodeEngine_Launcher_Setup_V1.0.2.exe
+6E9509676AB29D709433D559EC5E85B9EBF01AF1A1173E9C10734FEEF2504C23  NodeEngine_Launcher_Portable_V1.0.2_win64.zip
+485E22C5EEFD224CAA8887F838DCF24D722FE8CF03EA8A87BE3FAB4A023D1B38  NodeEngineHub-linux-x86_64.tar.gz
+```
+
+## What's New in V1.0.4
+
+- **Key-Gated 3-Tier Editions (Across `V1.0.1`–`V1.0.4` & Launcher `V1.0.2`):** Fresh downloads start in **`Base Node Engine`**. Upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)** with a license key (DM **`loveboiiyppan`** on Discord), verified locally via salted SHA-256 hashes with anti-spoof clamping, locked node badges, and translucent `LOCKED` pass-through watermarks.
 - **278 Total Nodes (Nuke 17 Part 1 & Part 2 Coverage):** Expanded from 180 to **278** nodes across 13 categories (`12 NK + Fusion FS`), adding 98 Nuke 17 nodes across `Image`, `Draw`, `Channel`, `Color`, `Filter`, `Keyer`, `Merge`, `Transform`, and `Time` (including `UDIM Import`, `UnrealReader`, `Cryptomatte`, `Keylight`, `Primatte`, `Ultimatte`, `IBKColor`, `IBKGizmo`, `GridWarp`, `SplineWarp`, `Kronos`, `OFlow`, `SmartVector`, `TimeEcho`, `Add 3:2 pulldown`, `Remove 3:2 pulldown`, `PointsTo3D`, `Reconcile3D`, and full `OCIO*` suite).
 - **Function-Grouped Hover Submenus (`3D`, `NK`, & `FS Aliases`):** Right-click / hover menus split **3D** (`Geometry`, `Camera & Lights`, `Transform & Scene`, `Render & Projection`, `3D Tracking & Match`), large `NK` categories (`Draw`, `Time`, `Color`, `Filter`, `Merge`, `Transform`), and `FS Aliases (FS -> NK)` into compact function-based submenus so menus stay cleanly on-screen.
 - **Nuke-Inspired Workspace & Red & Black Home Page:** Opens with a themed **Home** page (`New Project`, `Open Project…`, `Create from Template…`, `Recent Projects`; `Ctrl+Shift+H`), compact `36px` left node palette, Viewer + Timeline + Node Graph vertical splitter, and **Project** panel folders (`+ Folder`, `Import`, `Import to`, drag/drop media, `Save Project`).
@@ -186,7 +213,7 @@ D2D82F5AC6DAD0EF6DBD7FAB0C6D9EDA50F5DB40BD8EB3FE1A69041C3F49FAD7  NodeEngine_Por
 
 ## Known Limits
 
-This is a Beta pre-release (`V1.0.4-Beta`). Full Nuke `.nk` script interchange and third-party plug-ins are unverified. AI matte and tracking results vary with footage; inspect difficult frames and renders before delivery. On Linux, Roto Engine defaults to OpenCV CPU inference unless an ONNX Runtime execution provider is present, and the RAM/GPU resource policy uses the Python fallback unless the optional Rust native helper (`node_engine/core/native`) is built. Media paths refer to original files on disk, and only run Python scripts, User Fuses (`*.py`), or `.gizmo.json` presets you trust.
+Full Nuke `.nk` script interchange and third-party plug-ins are unverified. AI matte and tracking results vary with footage; inspect difficult frames and renders before delivery. On Linux, Roto Engine defaults to OpenCV CPU inference unless an ONNX Runtime execution provider is present, and the RAM/GPU resource policy uses the Python fallback unless the optional Rust native helper (`node_engine/core/native`) is built. Media paths refer to original files on disk, and only run Python scripts, User Fuses (`*.py`), or `.gizmo.json` presets you trust.
 
 ## License
 
