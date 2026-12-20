@@ -50,7 +50,7 @@ Open [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) and dow
 | --- | --- |
 | `NodeEngine_Setup_V1.0.4.exe` | Run the per-user installer for Start Menu shortcuts, optional Desktop shortcut, optional License Key entry, and `Uninstall_NodeEngine.exe`. |
 | `NodeEngine_Portable_V1.0.4_win64.zip` | Extract the full ZIP and open `NodeEngine.exe`. Keep `_engine` beside it. |
-| `NodeEngine_Launcher_Setup_V1.0.3.exe` | Custom Red & Black UE5-style Setup wizard (includes `Uninstall_NodeEngineHub.exe`) for managing versions, self-updates, and edition license keys. |
+| `NodeEngine_Launcher_Setup_V1.0.3.exe` | Custom Red & Black Node Engine Setup wizard (includes `Uninstall_NodeEngineHub.exe`) for managing versions, self-updates, and edition license keys. |
 | `NodeEngine_Launcher_Portable_V1.0.3_win64.zip` | Portable launcher ZIP — extract and run `NodeEngineLauncher.exe`. Keep `_hub` beside it. |
 
 Windows binaries are unsigned. Verify downloads with PowerShell against `SHA256SUMS.txt`:
