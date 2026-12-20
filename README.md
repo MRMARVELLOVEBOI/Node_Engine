@@ -50,7 +50,7 @@ Open [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) and dow
 | --- | --- |
 | `NodeEngine_Setup_V1.0.4.exe` | Run the per-user installer for Start Menu shortcuts, optional Desktop shortcut, optional License Key entry, and `Uninstall_NodeEngine.exe`. |
 | `NodeEngine_Portable_V1.0.4_win64.zip` | Extract the full ZIP and open `NodeEngine.exe`. Keep `_engine` beside it. |
-| `NodeEngine_Launcher_Setup_V1.0.3.exe` | Optional desktop hub installer for managing versions, self-updates, and edition license keys. |
+| `NodeEngine_Launcher_Setup_V1.0.3.exe` | Custom Red & Black UE5-style Setup wizard (includes `Uninstall_NodeEngineHub.exe`) for managing versions, self-updates, and edition license keys. |
 | `NodeEngine_Launcher_Portable_V1.0.3_win64.zip` | Portable launcher ZIP — extract and run `NodeEngineLauncher.exe`. Keep `_hub` beside it. |
 
 Windows binaries are unsigned. Verify downloads with PowerShell against `SHA256SUMS.txt`:
@@ -90,8 +90,8 @@ cd NodeEngine_V1.0.4_linux_x86_64
 ### Node Engine Hub Launcher `V1.0.3`
 
 ```text
-C629854782EA2ACBE7CC1DD1115980165F8564432F3B2DBE33FE1D6EB81912CA  NodeEngine_Launcher_Setup_V1.0.3.exe
-73BCD2EE9395FE643F69D952FFB5FE878A5A08431946B00E2397C9F4AA162CA8  NodeEngine_Launcher_Portable_V1.0.3_win64.zip
+8A2E5F867A074561C4BDADEBFF87B70CE1AF429C71C046EEC3C93E37E37D73FA  NodeEngine_Launcher_Setup_V1.0.3.exe
+D3834F1D06D580DC4B5BE87490112D5BB843C3E8597BF4E67949649324F4D1CD  NodeEngine_Launcher_Portable_V1.0.3_win64.zip
 D2AAC7B8CA814637D2A7B4B71B9334D76644BDE469A20B6796112084D3517FC8  NodeEngineHub-linux-x86_64.tar.gz
 ```
 
