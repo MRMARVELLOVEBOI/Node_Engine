@@ -1,6 +1,6 @@
 # Node Engine — Desktop VFX Node Compositor
 
-**V1.0.4-Alpha** · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
+**V1.0.4-Beta** · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
 
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, build particle and Fusion-style (`FS`) graphs, and preview in 2D or 3D.
 
