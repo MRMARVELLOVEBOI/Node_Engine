@@ -21,14 +21,16 @@ All Node Engine releases (**`V1.0.1`–`V1.0.4`**) ship with a key-gated 3-tier 
 | **`V1.0.1`** | `101` nodes | `127` nodes | `127` nodes (all) |
 
 - **How to get a key:** DM **`loveboiiyppan`** on Discord for a **Pro** or **Studio** license key.
-- **How to activate:** Enter your key during the Windows Setup wizard, inside the app via **Help → Edition / License → Activate License Key…**, or inside **Node Engine Hub Launcher `V1.0.2`**.
+- **How to activate:** Enter your key during the Windows Setup wizard, inside the app via **Help → Edition / License → Activate License Key…**, or inside **Node Engine Hub Launcher `V1.0.3`**.
 - **Security & Locked Nodes:** Keys are verified locally via salted SHA-256 hashes (no plaintext keys bundled). Locked nodes show `🔒 [Pro]` / `🔒 [Studio]` badges in menus/pickers, open the activation dialog when clicked, and pass through with a translucent `LOCKED` watermark when loading existing `.ne` projects on a lower tier. Tampered edition settings clamp back to the highest unlocked tier, and you can return to Base anytime via **Deactivate License**.
 
-## Node Engine Hub (Launcher `V1.0.2`)
+## Node Engine Hub (Launcher `V1.0.3`)
 
-**Node Engine Hub** (`LauncherV1.0.2`) is the desktop launcher for finding, installing, activating, and opening Node Engine releases from GitHub. Download it from the [`LauncherV1.0.2` release](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/LauncherV1.0.2).
+**Node Engine Hub** (`LauncherV1.0.3`) is the desktop launcher for finding, installing, activating, self-updating, and opening Node Engine releases from GitHub. Download it from the [`LauncherV1.0.3` release](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/LauncherV1.0.3).
 
 ### Launcher features
+
+- **Self-Update Button:** Checks GitHub for newer `LauncherV*` releases and shows an **`↑ Update V*`** button in the **TopBar**, a **Home** update banner, Sidebar **`↑ Check Hub Update`**, and a **`Launcher Updates`** card in **Settings** — downloading, SHA-256 verifying, swapping in place, and relaunching while keeping your settings and license key.
 
 - **Key-Gated Edition Selector:** Defaults to **`Base Node Engine`**. Activate a **Pro** or **Studio** license key (DM **`loveboiiyppan`** on Discord) right from the **TopBar**, **Home** card, or **Settings** page — synced automatically to OS settings (`HKCU\Software\NodeEngine\Editions` on Windows / `QSettings` on Linux). Includes **Deactivate License** to return to Base.
 - **Home:** See the preferred release, active edition, installed-version count, and recently available releases. Launch or install directly.
@@ -48,8 +50,8 @@ Open [Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) and dow
 | --- | --- |
 | `NodeEngine_Setup_V1.0.4.exe` | Run the per-user installer for Start Menu shortcuts, optional Desktop shortcut, optional License Key entry, and `Uninstall_NodeEngine.exe`. |
 | `NodeEngine_Portable_V1.0.4_win64.zip` | Extract the full ZIP and open `NodeEngine.exe`. Keep `_engine` beside it. |
-| `NodeEngine_Launcher_Setup_V1.0.2.exe` | Optional desktop hub installer for managing versions and edition license keys. |
-| `NodeEngine_Launcher_Portable_V1.0.2_win64.zip` | Portable launcher ZIP — extract and run `NodeEngineLauncher.exe`. Keep `_hub` beside it. |
+| `NodeEngine_Launcher_Setup_V1.0.3.exe` | Optional desktop hub installer for managing versions, self-updates, and edition license keys. |
+| `NodeEngine_Launcher_Portable_V1.0.3_win64.zip` | Portable launcher ZIP — extract and run `NodeEngineLauncher.exe`. Keep `_hub` beside it. |
 
 Windows binaries are unsigned. Verify downloads with PowerShell against `SHA256SUMS.txt`:
 
@@ -85,17 +87,17 @@ cd NodeEngine_V1.0.4_linux_x86_64
 3C9E93545184C0FAE56BC96C1955EA4DBC6C8C036832D748420A8318C27B3CC4  NodeEngine_V1.0.4_linux_x86_64.tar.gz
 ```
 
-### Node Engine Hub Launcher `V1.0.2`
+### Node Engine Hub Launcher `V1.0.3`
 
 ```text
-987698DB75CAD2AE2D3D301B1DA729D810455E3CC937A727BF5358B6404FEC22  NodeEngine_Launcher_Setup_V1.0.2.exe
-6E9509676AB29D709433D559EC5E85B9EBF01AF1A1173E9C10734FEEF2504C23  NodeEngine_Launcher_Portable_V1.0.2_win64.zip
-485E22C5EEFD224CAA8887F838DCF24D722FE8CF03EA8A87BE3FAB4A023D1B38  NodeEngineHub-linux-x86_64.tar.gz
+C629854782EA2ACBE7CC1DD1115980165F8564432F3B2DBE33FE1D6EB81912CA  NodeEngine_Launcher_Setup_V1.0.3.exe
+73BCD2EE9395FE643F69D952FFB5FE878A5A08431946B00E2397C9F4AA162CA8  NodeEngine_Launcher_Portable_V1.0.3_win64.zip
+D2AAC7B8CA814637D2A7B4B71B9334D76644BDE469A20B6796112084D3517FC8  NodeEngineHub-linux-x86_64.tar.gz
 ```
 
 ## What's New in V1.0.4
 
-- **Key-Gated 3-Tier Editions (Across `V1.0.1`–`V1.0.4` & Launcher `V1.0.2`):** Fresh downloads start in **`Base Node Engine`**. Upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)** with a license key (DM **`loveboiiyppan`** on Discord), verified locally via salted SHA-256 hashes with anti-spoof clamping, locked node badges, and translucent `LOCKED` pass-through watermarks.
+- **Key-Gated 3-Tier Editions (Across `V1.0.1`–`V1.0.4` & Launcher `V1.0.3`):** Fresh downloads start in **`Base Node Engine`**. Upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)** with a license key (DM **`loveboiiyppan`** on Discord), verified locally via salted SHA-256 hashes with anti-spoof clamping, locked node badges, and translucent `LOCKED` pass-through watermarks.
 - **278 Total Nodes (Nuke 17 Part 1 & Part 2 Coverage):** Expanded from 180 to **278** nodes across 13 categories (`12 NK + Fusion FS`), adding 98 Nuke 17 nodes across `Image`, `Draw`, `Channel`, `Color`, `Filter`, `Keyer`, `Merge`, `Transform`, and `Time` (including `UDIM Import`, `UnrealReader`, `Cryptomatte`, `Keylight`, `Primatte`, `Ultimatte`, `IBKColor`, `IBKGizmo`, `GridWarp`, `SplineWarp`, `Kronos`, `OFlow`, `SmartVector`, `TimeEcho`, `Add 3:2 pulldown`, `Remove 3:2 pulldown`, `PointsTo3D`, `Reconcile3D`, and full `OCIO*` suite).
 - **Function-Grouped Hover Submenus (`3D`, `NK`, & `FS Aliases`):** Right-click / hover menus split **3D** (`Geometry`, `Camera & Lights`, `Transform & Scene`, `Render & Projection`, `3D Tracking & Match`), large `NK` categories (`Draw`, `Time`, `Color`, `Filter`, `Merge`, `Transform`), and `FS Aliases (FS -> NK)` into compact function-based submenus so menus stay cleanly on-screen.
 - **Nuke-Inspired Workspace & Red & Black Home Page:** Opens with a themed **Home** page (`New Project`, `Open Project…`, `Create from Template…`, `Recent Projects`; `Ctrl+Shift+H`), compact `36px` left node palette, Viewer + Timeline + Node Graph vertical splitter, and **Project** panel folders (`+ Folder`, `Import`, `Import to`, drag/drop media, `Save Project`).
