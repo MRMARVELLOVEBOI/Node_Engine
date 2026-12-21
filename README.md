@@ -1,13 +1,23 @@
 # Node Engine — Desktop VFX Node Compositor
 
-**V1.0.4** · 278 nodes · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
+**V1.0.4** *(V1.0.5 in dev)* · 278 nodes + 110 VFX plugins (V1.0.5) · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Official Website](https://mrmarvelloveboi.github.io/Node_Engine_Web/) · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
 
 Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, build particle and Fusion-style (`FS`) graphs, and preview in 2D or 3D.
 
-[GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [V1.0.4 Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.4) · [Editions & Keys](#editions--license-keys) · [Node Catalog](#node-catalog-278-nodes--13-categories-12-nk--fusion-fs) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
+[Website](https://mrmarvelloveboi.github.io/Node_Engine_Web/) · [GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [V1.0.4 Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.4) · [V1.0.5 Preview](#coming-in-v105-in-development) · [Editions & Keys](#editions--license-keys) · [Node Catalog](#node-catalog-278-nodes--13-categories-12-nk--fusion-fs) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
 
 > [!IMPORTANT]
 > **Need a Pro or Studio License Key?** Every download starts in **`Base Node Engine`** by default. To upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)**, DM on Discord: **`loveboiiyppan`**
+
+## Coming in V1.0.5 (In Development)
+
+The latest published installer release is **`V1.0.4`**. The following upgrades are built locally for **`V1.0.5`**:
+
+- **110 Dynamic VFX Plugins (11 Categories) & Drag-and-Drop:** Compact Red & Black plugin palette inside the unified **`Plugins`** menu (plus `Effects & Presets` — no extra tab or clutter). Drag any plugin or preset straight onto empty Graph, any Node (inline splice), or Viewer to create a live node named directly after the plugin.
+- **Premiere Pro–inspired `EDIT` Page (`COMP | EDIT` Bar):** Bottom page switcher toggling between the Node Compositor (`COMP`) and a full-bleed 4-quadrant video editor (`EDIT`): Source/Program Monitors, Project Bin, vertical tool strip (`V`, `C`, `Y`, `M`, Ripple, Blade All), V-above-A multitrack timeline with waveforms, fades, transitions, SRT/WebVTT subtitles, stereo dB meters, Keyframe Graph toggle, Social Safe Zones, and MP4/GIF export + 20 Edit Pro tools.
+- **10 VFX Assistants (`Plugins → VFX Assistants (10)`):** Smart Screen Replace, One-click Comp Check, Auto AOV Setup (real multi-layer OpenEXR), Shot Match Assistant, Paint Assist, Edge Fix Assistant, click-to-focus Depth Focus Tool, Plate Repair (`t-1 / t+1`), Light Group Mixer, and Project Plugin Browser (`*.py` & `*.gizmo.json`).
+- **50 Production & Review Pipeline Tools + 50 Cross-App Workflows:** Wipe/Heatmap/Before-After compare, WAV audio sync, SMPTE timecode sync, Media Contact Sheets, Relink suggestions, Delivery Packages, HTML Review Bundles, SHA-256 Shot Archive ZIP, live Scopes, Procedural Textures, safe AST math expressions, Git-style checkpoints, `.nelock` file locks, and radial Pie Menus.
+- **Core, Security & Fixes:** Ed25519 per-user offline signed keys, Multi-layer OpenEXR 3.x, Planar Tracker, Interactive AI Roto V2, Auto-Save / Crash Recovery, CLI headless `--render`, Discord Webhook & Rich Presence, Tear-off Dual-Monitor Viewer, Real Audio Playback, Windows Rust DLL + Linux `.so`, and persistent Roto Layers fix (layers no longer vanish on empty Roto nodes or project reloads).
 
 ## Editions & License Keys
 
