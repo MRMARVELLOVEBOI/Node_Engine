@@ -1,13 +1,61 @@
-# Node Engine — Desktop VFX Node Compositor
+<p align="center">
+  <img src="assets/node_engine_badge.png" width="96" height="96" alt="Node Engine logo" />
+</p>
 
-**V1.0.4** *(V1.0.5 in dev)* · 278 nodes + 110 VFX plugins (V1.0.5) · Windows x64 & Linux x86_64 · [MIT](LICENSE) · By **MR MARVL LOVE BOI** · [Official Website](https://mrmarvelloveboi.github.io/Node_Engine_Web/) · [Portfolio](https://mrmarvelloveboi.github.io/IYAPPAN/)
+<h1 align="center">Node Engine</h1>
 
-Node Engine is a native PySide6/Qt6 desktop compositor for building visual effects with connected nodes. Combine footage, key backgrounds, track shots, rotoscope with AI or vector splines, grade in 32-bit float linear RGBA + `depth.Z`, build particle and Fusion-style (`FS`) graphs, and preview in 2D or 3D.
+<p align="center">
+  <strong>A 32-bit float VFX node compositor and video editor for Windows 11/10 and Linux x86_64. Built in Python &amp; Qt6 with Nuke-style <code>NK</code> and Fusion-style <code>FS</code> workflows.</strong>
+</p>
 
-[Website](https://mrmarvelloveboi.github.io/Node_Engine_Web/) · [GitHub Releases](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases) · [V1.0.4 Release Notes](https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.4) · [V1.0.5 Preview](#coming-in-v105-in-development) · [Editions & Keys](#editions--license-keys) · [Node Catalog](#node-catalog-278-nodes--13-categories-12-nk--fusion-fs) · [Keyboard Shortcuts](#keyboard-shortcuts) · [Report an issue](https://github.com/MRMARVELLOVEBOI/Node_Engine/issues)
+<p align="center">
+  <a href="https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/V1.0.4"><img src="https://img.shields.io/badge/release-V1.0.4-D91E2A?style=flat" alt="Release V1.0.4" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2D7FA8?style=flat" alt="MIT Licence" /></a>
+  <img src="https://img.shields.io/badge/Windows-11%20%7C%2010-2D7FA8?style=flat" alt="Windows 11 | 10" />
+  <img src="https://img.shields.io/badge/Linux-x86__64-2D7FA8?style=flat" alt="Linux x86_64" />
+  <img src="https://img.shields.io/badge/nodes-278-238A5C?style=flat" alt="278 Nodes" />
+</p>
 
-> [!IMPORTANT]
-> **Need a Pro or Studio License Key?** Every download starts in **`Base Node Engine`** by default. To upgrade to **`Node Engine` (Pro)** or **`Node Engine Studio` (Full)**, DM on Discord: **`loveboiiyppan`**
+<p align="center">
+  <a href="https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/tag/LauncherV1.0.3">
+    <img src="assets/download_hub_button.svg" width="270" height="68" alt="Install and update with Node Engine Hub" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/MRMARVELLOVEBOI/Node_Engine/releases/download/V1.0.4/NodeEngine_Setup_V1.0.4.exe"><strong>⬇️ Download NodeEngine_Setup_V1.0.4.exe</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://mrmarvelloveboi.github.io/Node_Engine_Web/">Website</a> ·
+  <a href="https://github.com/MRMARVELLOVEBOI/Node_Engine/releases">All Releases</a> ·
+  <a href="#coming-in-v105-in-development">V1.0.5 Preview</a> ·
+  <a href="#editions--license-keys">Editions &amp; Keys</a> ·
+  <a href="#node-catalog-278-nodes--13-categories-12-nk--fusion-fs">Node Catalog</a> ·
+  <a href="https://mrmarvelloveboi.github.io/IYAPPAN/">Portfolio</a>
+</p>
+
+> <h3 align="center">V1.0.4 is the latest stable release</h3>
+>
+> <p align="center">
+>   278 nodes across <code>NK</code> and Fusion <code>FS</code> categories, 3D Workspace Pro, local AI Roto Engine, OpenCL GPU acceleration, and key-gated Base / Pro / Studio editions — managed by one self-updating <strong>Node Engine Hub</strong> launcher.
+> </p>
+>
+> <p align="center">
+>   Now in development for <strong>V1.0.5</strong>: 110 drag-and-drop VFX plugins, Premiere-style <code>COMP | EDIT</code> video editing workspace, 10 VFX assistants, 50 production &amp; 50 cross-app workflow tools, and Ed25519 signed keys.
+>   Please <a href="https://github.com/MRMARVELLOVEBOI/Node_Engine/issues">report what doesn't work</a> or DM <strong><code>loveboiiyppan</code></strong> on Discord for a Pro or Studio key.
+> </p>
+
+<p align="center">
+  <img src="assets/preview_split.jpg" width="900" alt="Node Engine raw green-screen EXR vs keyed movie composite split" />
+</p>
+
+<p align="center">
+  <img src="assets/preview_comp.jpg" width="49%" alt="Node Engine COMP Node Graph and Viewer" />
+  <img src="assets/preview_edit.jpg" width="49%" alt="Node Engine V1.0.5 Premiere-style EDIT page preview" />
+</p>
+
+---
 
 ## Coming in V1.0.5 (In Development)
 
@@ -41,7 +89,6 @@ All Node Engine releases (**`V1.0.1`–`V1.0.4`**) ship with a key-gated 3-tier 
 ### Launcher features
 
 - **Self-Update Button:** Checks GitHub for newer `LauncherV*` releases and shows an **`↑ Update V*`** button in the **TopBar**, a **Home** update banner, Sidebar **`↑ Check Hub Update`**, and a **`Launcher Updates`** card in **Settings** — downloading, SHA-256 verifying, swapping in place, and relaunching while keeping your settings and license key.
-
 - **Key-Gated Edition Selector:** Defaults to **`Base Node Engine`**. Activate a **Pro** or **Studio** license key (DM **`loveboiiyppan`** on Discord) right from the **TopBar**, **Home** card, or **Settings** page — synced automatically to OS settings (`HKCU\Software\NodeEngine\Editions` on Windows / `QSettings` on Linux). Includes **Deactivate License** to return to Base.
 - **Home:** See the preferred release, active edition, installed-version count, and recently available releases. Launch or install directly.
 - **Versions:** Browse local and GitHub releases, filter by stable or prerelease channels, refresh the release list, and install or launch individual versions.
